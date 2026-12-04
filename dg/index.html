@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortune 20 by Finspurt | SEBI-Registered Investment Adviser</title>
+<meta name="description" content="Research-backed, long-term equity advice from Finspurt, a SEBI-registered Investment Adviser (INA000022437). Advice only after risk profiling. Your money stays in your own demat account.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#14291C">
+<link rel="icon" href="https://www.finspurt.com/logoicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="https://www.finspurt.com/brandnamelogo.png">
+
+<!-- ============ TRACKING CONFIG (Apps Script forwards server-to-server to Zoho CRM + Google Sheet) ============ -->
+<script>
+  window.LP_CONFIG = {
+    LEAD_ENDPOINT: "https://script.google.com/macros/s/AKfycbw_ZTsyzexoSWYtzH9tVdxQZ-20cu3BQU9nihQAbU6cV_j7uM2bWHJqRM_2teludYBX7A/exec",
+    GOOGLE_ADS_ID: "AW-18157955369",
+    GOOGLE_ADS_LEAD_LABEL: "k0PeCLrswbgcEKnSsdJD",
+    GA4_ID: "G-XXXXXXXXXX",
+    PAGE_LABEL: "Fortune 20 Demand Gen LP"
+  };
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var c = window.LP_CONFIG, ids = [];
+    if (c.GOOGLE_ADS_ID.indexOf("XXXX") === -1) ids.push(c.GOOGLE_ADS_ID);
+    if (c.GA4_ID.indexOf("XXXX") === -1) ids.push(c.GA4_ID);
+    if (!ids.length) return;
+    var s = document.createElement("script"); s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + ids[0];
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    ids.forEach(function(id){ gtag("config", id, id.indexOf("AW-") === 0 ? {allow_enhanced_conversions: true} : {}); });
+  })();
+</script>
+
+<style>
+  :root{
+    --cream:#F8F5EE; --cream-2:#EFE9DC; --forest:#14291C; --forest-2:#1C3626; --green:#1F5A34; --green-soft:#E4EDE6;
+    --orange:#DE7E3A; --orange-deep:#C4692A; --ink:#18211B; --muted:#5B655E; --line:rgba(20,41,28,.14);
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.disp{font-family:Outfit,Inter,sans-serif}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  .hdr{position:sticky;top:0;z-index:30;background:rgba(248,245,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+  .hdr img{height:36px;width:auto}
+  .hdr-reg{font-size:12.5px;color:var(--muted);line-height:1.35;text-align:right;margin-left:auto}
+  .hdr-reg b{color:var(--forest);font-weight:600}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-weight:600;font-size:16px;font-family:Outfit,Inter,sans-serif;
+    padding:13px 24px;border:0;text-decoration:none;cursor:pointer;transition:background .2s,transform .1s;letter-spacing:.01em}
+  .btn-o{background:var(--orange);color:#fff;box-shadow:0 6px 18px rgba(222,126,58,.28)}
+  .btn-o:hover{background:var(--orange-deep)}
+  .btn-o:active{transform:translateY(1px)}
+  .btn-o::after{content:"→";font-weight:500}
+  .hdr .btn{padding:10px 18px;font-size:15px}
+
+  /* Hero */
+  .hero{padding:48px 0 64px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-180px;top:-200px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(31,90,52,.10),rgba(31,90,52,0) 68%);pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;grid-template-areas:"intro form";column-gap:56px;align-items:center}
+  .h-intro{grid-area:intro}.h-form{grid-area:form}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);font-weight:600;background:var(--green-soft);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+  h1{font-size:clamp(44px,5.8vw,80px);line-height:1.02;font-weight:700;color:var(--forest);letter-spacing:-.03em;margin-bottom:0}
+  h1 em{font-style:normal;color:var(--green)}
+  h1::after{content:"";display:block;width:64px;height:3px;border-radius:99px;background:var(--orange);margin-top:28px}
+  body[data-angle="metaphor"] h1{font-size:clamp(40px,4.6vw,64px)}
+  .sub{font-size:21px;line-height:1.6;color:var(--muted);max-width:600px;margin:24px 0 0}
+  .ticks{list-style:none;display:grid;gap:12px;margin-bottom:28px;max-width:560px}
+  .ticks li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;color:var(--forest-2);font-weight:500}
+  .ticks li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;margin-top:1px;
+    background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:16px;background:#fff;max-width:560px;overflow:hidden}
+  .facts div{padding:14px 16px;border-right:1px solid var(--line)}
+  .facts div:last-child{border-right:0}
+  .facts small{display:block;font-size:12.5px;color:var(--muted)}
+  .facts strong{display:block;font-family:Outfit,sans-serif;font-size:17px;font-weight:600;color:var(--forest)}
+
+  /* Dark hero variant (elite angle) */
+  body[data-angle="elite"] .hero{background:var(--forest);color:#fff}
+  body[data-angle="elite"] .hero::before{background:radial-gradient(circle,rgba(222,126,58,.16),rgba(222,126,58,0) 68%)}
+  body[data-angle="elite"] h1{color:#fff}
+  body[data-angle="elite"] h1 em{color:var(--orange)}
+  body[data-angle="elite"] .sub{color:rgba(255,255,255,.78)}
+  body[data-angle="elite"] .eyebrow{background:rgba(255,255,255,.08);color:#F3D9C4}
+  body[data-angle="elite"] .ticks li{color:#fff}
+  body[data-angle="elite"] .ticks li::before{background-color:var(--orange)}
+  body[data-angle="elite"] .facts{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+  body[data-angle="elite"] .facts div{border-color:rgba(255,255,255,.16)}
+  body[data-angle="elite"] .facts small{color:rgba(255,255,255,.65)}
+  body[data-angle="elite"] .facts strong{color:#fff}
+
+  /* Form card */
+  #apply{scroll-margin-top:84px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 26px 22px;box-shadow:0 24px 60px rgba(20,41,28,.12);position:relative;color:var(--ink)}
+  .card .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--orange-deep);background:#FBEADD;border-radius:999px;padding:4px 10px;margin-bottom:10px}
+  .card h2{font-size:25px;font-weight:600;color:var(--forest);letter-spacing:-.01em;margin-bottom:4px;line-height:1.2}
+  .card .note{font-size:14.5px;color:var(--muted);margin-bottom:18px}
+  .fld{margin-bottom:13px}
+  .fld label{display:block;font-size:13.5px;font-weight:600;color:var(--forest-2);margin-bottom:6px}
+  .fld input,.fld select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--cream);border:1px solid rgba(20,41,28,.18);border-radius:12px;padding:12px 14px;outline:none;transition:border .15s,box-shadow .15s;appearance:none}
+  .fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%2314291C' stroke-width='2' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
+  .fld input:focus,.fld select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(31,90,52,.14);background:#fff}
+  .phone{display:flex}
+  .phone span{display:flex;align-items:center;padding:0 12px;background:var(--cream-2);border:1px solid rgba(20,41,28,.18);border-right:0;border-radius:12px 0 0 12px;font-size:16px;color:var(--forest)}
+  .phone input{border-radius:0 12px 12px 0}
+  .err{display:none;color:#B42318;font-size:13px;margin-top:5px}
+  .fld.bad input,.fld.bad select{border-color:#B42318}
+  .fld.bad .err{display:block}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);line-height:1.45;margin:6px 0 16px}
+  .consent input{margin-top:2px;width:18px;height:18px;flex:0 0 18px;accent-color:var(--green)}
+  .consent a{color:var(--green)}
+  .consent.bad{color:#B42318}
+  .submit{width:100%;font-size:17px;padding:15px 24px}
+  .submit[disabled]{opacity:.6;cursor:wait}
+  .card .fine{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+  .card .assure{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--forest-2)}
+  .card .assure span::before{content:"✓ ";color:var(--green);font-weight:700}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .thanks{display:none;text-align:center;padding:22px 4px}
+  .thanks .ok{width:56px;height:56px;border-radius:50%;background:var(--green);margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
+  .thanks h2{margin-bottom:8px}
+  .thanks p{color:var(--muted);font-size:15.5px}
+  .thanks ol{text-align:left;margin:18px auto 0;max-width:330px;font-size:14.5px;color:var(--forest-2);padding-left:20px;display:grid;gap:6px}
+  .form-error{display:none;background:#FEF3F2;color:#B42318;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+
+  /* Trust strip */
+  .trust{background:var(--forest);color:#fff}
+  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:20px;padding-bottom:20px}
+  .trust div{font-size:14px;line-height:1.35;display:flex;gap:10px;align-items:center;color:rgba(255,255,255,.8)}
+  .trust b{color:#fff;font-weight:600}
+  .trust i{flex:0 0 8px;height:8px;border-radius:50%;background:var(--orange)}
+
+  /* Sections */
+  section.sec{padding:84px 0}
+  .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-deep);font-weight:600;margin-bottom:10px}
+  .sec h2.t{font-size:38px;font-weight:600;letter-spacing:-.02em;color:var(--forest);margin-bottom:12px;line-height:1.15;max-width:820px}
+  .sec p.lead{font-size:18px;color:var(--muted);max-width:740px;margin-bottom:40px}
+  .white{background:#fff}
+
+  .story{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .story div{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px}
+  .story .n{display:inline-flex;width:40px;height:40px;border-radius:12px;background:var(--forest);color:#fff;align-items:center;justify-content:center;font-family:Outfit,sans-serif;font-weight:600;margin-bottom:16px;font-size:18px}
+  .story h3{font-size:21px;font-weight:600;color:var(--forest);margin-bottom:8px}
+  .story p{font-size:16px;color:var(--muted)}
+
+  .get{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .get div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+  .get img{width:36px;height:36px;margin-bottom:14px}
+  .get p{font-size:16px;color:var(--forest-2);font-weight:500;line-height:1.35}
+
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .vs .col{border-radius:var(--r);padding:30px 30px 26px}
+  .vs .them{background:#fff;border:1px solid var(--line)}
+  .vs .us{background:var(--forest);color:#fff}
+  .vs h3{font-size:20px;font-weight:600;margin-bottom:16px}
+  .vs .them h3{color:var(--muted)}
+  .vs ul{list-style:none;display:grid;gap:13px}
+  .vs li{display:flex;gap:12px;font-size:16.5px}
+  .vs .them li{color:var(--muted)}
+  .vs li::before{flex:0 0 22px;height:22px;border-radius:50%;content:"";margin-top:1px}
+  .vs .us li::before{background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+  .vs .them li::before{background:#ECE7DC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%235B655E' stroke-width='3' stroke-linecap='round' d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/12px no-repeat}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+  .steps div{border-top:3px solid var(--orange);padding-top:18px}
+  .steps div::before{counter-increment:s;content:"STEP " counter(s);display:block;font-size:12.5px;font-weight:600;color:var(--orange-deep);letter-spacing:.08em;margin-bottom:8px}
+  .steps h3{font-size:19px;font-weight:600;color:var(--forest);margin-bottom:6px}
+  .steps p{color:var(--muted);font-size:15.5px}
+
+  .fit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .fit .col{border-radius:var(--r);padding:28px 28px 24px;background:#fff;border:1px solid var(--line)}
+  .fit h3{font-size:19px;font-weight:600;color:var(--forest);margin-bottom:14px}
+  .fit ul{padding-left:20px;display:grid;gap:8px;color:var(--forest-2);font-size:16px}
+
+  .faq{max-width:860px}
+  .faq details{border-bottom:1px solid var(--line);padding:18px 0}
+  .faq summary{cursor:pointer;list-style:none;font-family:Outfit,sans-serif;font-size:19px;font-weight:500;color:var(--forest);display:flex;justify-content:space-between;gap:20px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--orange);font-weight:400}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{color:var(--muted);font-size:16px;margin-top:10px;max-width:760px}
+
+  .cta-band{background:var(--forest);color:#fff;border-radius:26px;padding:48px 52px;display:flex;justify-content:space-between;align-items:center;gap:28px;position:relative;overflow:hidden}
+  .cta-band::after{content:"";position:absolute;right:-80px;bottom:-120px;width:320px;height:320px;border-radius:50%;background:rgba(222,126,58,.18)}
+  .cta-band h2{font-size:32px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;position:relative;z-index:1}
+  .cta-band p{color:rgba(255,255,255,.78);font-size:17px;position:relative;z-index:1}
+  .cta-band .btn{white-space:nowrap;position:relative;z-index:1}
+
+  footer{background:var(--forest);color:rgba(255,255,255,.82);padding:56px 0 110px;font-size:14px;margin-top:84px}
+  footer img{height:34px;width:auto;filter:brightness(0) invert(1);margin-bottom:22px}
+  footer .reg{color:#fff;font-weight:600;margin-bottom:10px;font-size:15px}
+  footer p{margin-bottom:10px;line-height:1.6}
+  footer .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:22px 0;padding:18px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+  footer .links a{color:#fff;text-decoration:none;font-size:13.5px}
+  footer .links a:hover{text-decoration:underline}
+  footer .disc{font-size:13px;color:rgba(255,255,255,.7)}
+  footer .warn{font-size:13.5px;color:#fff;background:rgba(255,255,255,.06);border-left:3px solid var(--orange);padding:12px 14px;border-radius:6px;margin-bottom:14px}
+
+  .sticky{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(248,245,238,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .sticky .btn{width:100%;font-size:17px;padding:14px}
+  .sticky small{display:block;text-align:center;font-size:11.5px;color:var(--muted);margin-top:5px}
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;grid-template-areas:"intro" "form";row-gap:24px}
+    .get{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr 1fr}
+    .trust .wrap{grid-template-columns:1fr 1fr}
+    .story{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .hdr .wrap{height:60px}
+    .hdr img{height:30px}
+    .hdr-reg{display:none}
+    .hdr .btn{padding:9px 14px;font-size:14px}
+    .hero{padding:28px 0 40px}
+    h1{font-size:42px}
+    body[data-angle="metaphor"] h1{font-size:36px}
+    h1::after{margin-top:20px}
+    .sub{font-size:17.5px;margin-top:18px}
+    .ticks li{font-size:15.5px}
+    .facts strong{font-size:15px}
+    .facts div{padding:12px}
+    .card{padding:22px 18px 18px;border-radius:20px}
+    .card h2{font-size:22px}
+    section.sec{padding:56px 0}
+    .sec h2.t{font-size:28px}
+    .sec p.lead{font-size:16.5px;margin-bottom:26px}
+    .get{gap:12px}
+    .get div{padding:18px 16px}
+    .get p{font-size:15px}
+    .vs,.fit{grid-template-columns:1fr}
+    .vs .col,.fit .col{padding:24px 20px}
+    .steps{grid-template-columns:1fr}
+    .trust .wrap{grid-template-columns:1fr;gap:10px}
+    .cta-band{flex-direction:column;align-items:flex-start;padding:32px 22px}
+    .cta-band h2{font-size:24px}
+    .cta-band .btn{width:100%}
+    .sticky{display:block}
+    .sticky.hide{display:none}
+  }
+  /* promo-style form */
+  .fh{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+  .fh-ic{flex:0 0 44px;height:44px;border-radius:12px;background:var(--forest);color:var(--orange);display:flex;align-items:center;justify-content:center}
+  .fh h2{font-size:20px;margin-bottom:2px}
+  .fh .note{margin:0;font-size:13px}
+  .ifld{display:flex;align-items:center;gap:10px;border:1px solid rgba(20,41,28,.16);background:rgba(239,233,220,.6);border-radius:12px;padding:0 14px;color:var(--muted);transition:border .15s,box-shadow .15s,background .15s}
+  .ifld:focus-within{border-color:rgba(222,126,58,.6);background:#fff;box-shadow:0 0 0 3px rgba(222,126,58,.14);color:var(--orange)}
+  .fld label.ifld{display:flex;margin:0;font-weight:400}
+  .ifld svg{flex:0 0 18px}
+  .fld .ifld input{border:0;background:transparent;box-shadow:none;padding:14px 0;font-size:15px}
+  .fld .ifld input:focus{box-shadow:none;background:transparent}
+  .fld.bad .ifld{border-color:#B42318}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .card > .fine{margin-top:14px;text-align:left}
+  .quiz .qmeta{text-align:center;font-size:13.5px;color:var(--muted)}
+  .qbar{display:flex;align-items:center;gap:12px;margin:14px 0 20px}
+  .qbar div{flex:1;height:6px;border-radius:99px;background:var(--cream-2);overflow:hidden}
+  .qbar i{display:block;height:100%;width:6%;background:var(--forest);border-radius:99px;transition:width .45s}
+  .qbar span{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .qbody{animation:qin .35s ease-out}
+  @keyframes qin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .quiz h2{font-size:23px;line-height:1.25}
+  .quiz h2 b{color:var(--orange-deep);font-weight:600}
+  .quiz .note{margin:6px 0 18px}
+  .qopts{display:grid;gap:10px}
+  .qopts button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:15.5px;color:var(--ink);background:rgba(239,233,220,.5);border:1px solid var(--line);border-radius:12px;padding:15px 18px;cursor:pointer;transition:border .15s,background .15s,transform .15s}
+  .qopts button:hover{border-color:rgba(222,126,58,.6);background:#fff;transform:translateX(2px)}
+  .qopts button i{flex:0 0 24px;height:24px;border-radius:50%;border:1px solid rgba(20,41,28,.25)}
+  .qopts button.on{border-color:var(--forest);background:var(--green-soft)}
+  .qopts button.on i{background:var(--forest) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat;border-color:var(--forest)}
+  .qopts button[disabled]{opacity:.6;cursor:wait;pointer-events:none}
+  .qback{margin-top:16px;background:none;border:0;font:inherit;font-size:14px;color:var(--muted);cursor:pointer}
+  .qback:hover{color:var(--forest)}
+  .qback[disabled]{opacity:.45;cursor:not-allowed}
+  .qstatus{margin-top:14px;text-align:center;font-size:14px;font-weight:500;color:var(--forest-2)}
+  .retry-btn{display:inline-block;margin-top:8px;background:#B42318;color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .retry-btn:hover{background:#912018}
+  @media (max-width:640px){ .row2{grid-template-columns:1fr} .quiz h2{font-size:21px} }
+</style>
+</head>
+<body data-angle="default">
+
+<header class="hdr">
+  <div class="wrap">
+    <img src="https://www.finspurt.com/brandnamelogo.png" alt="Finspurt" width="117" height="36">
+    <div class="hdr-reg">SEBI Registered Investment Adviser<br><b>Reg. No. INA000022437</b></div>
+    <a href="#apply" class="btn btn-o" data-cta data-v="hdrcta">Talk to Us</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="h-intro">
+        <span class="eyebrow" data-v="eyebrow">Long-term equity advisory</span>
+        <h1 data-v="h1" data-html>Invest with research, <em>not tips.</em></h1>
+        <p class="sub" data-v="sub">Research-backed equity advice from a SEBI-registered investment adviser, built around your risk profile and a 3–5 year horizon.</p>
+      </div>
+
+      <!-- FORM -->
+      <div class="card h-form" id="apply">
+        <div id="form-wrap">
+          <div class="fh"><span class="fh-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg></span><div><h2 data-v="formh">Request a call from our advisory team</h2><p class="note" data-v="formnote">Get a personalised, research-led view of your investments</p></div></div>
+          <div class="form-error" id="form-error">Something went wrong. Please try again in a moment.</div>
+          <form id="lead-form" novalidate>
+            <div class="fld" data-f="name">
+              <label class="ifld"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input id="name" name="name" type="text" autocomplete="name" placeholder="Full Name" aria-label="Full name" required></label>
+              <div class="err">Please enter your name.</div>
+            </div>
+            <div class="row2">
+              <div class="fld" data-f="phone">
+                <label class="ifld"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile Number" aria-label="Mobile number" maxlength="17" required></label>
+                <div class="err">Enter a valid 10-digit mobile number.</div>
+              </div>
+              <div class="fld" data-f="email">
+                <label class="ifld"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><input id="email" name="email" type="email" autocomplete="email" placeholder="Email Address" aria-label="Email address" required></label>
+                <div class="err">Enter a valid email address.</div>
+              </div>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+            <label class="consent" id="consent-wrap">
+              <input type="checkbox" id="consent" name="consent" value="yes" checked>
+              <span>I confirm the details above are correct and agree to be contacted by Finspurt regarding the Fortune 20 portfolio by call, SMS, WhatsApp or email, even if my number is on DND. <a href="https://www.finspurt.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="https://www.finspurt.com/terms-of-use" target="_blank" rel="noopener">Terms</a></span>
+            </label>
+            <button class="btn btn-o submit" type="submit" id="v-cta" data-v="cta">Request a Call Back</button>
+          </form>
+        </div>
+
+        <!-- Step 2: personalisation questions (same questions and options as promo.finspurt.com) -->
+        <div class="quiz" id="quiz" hidden>
+          <p class="qmeta" id="q-meta"></p>
+          <div class="qbar"><div><i id="q-fill"></i></div><span id="q-step"></span></div>
+          <div class="form-error" id="quiz-error" role="alert">
+            <div id="quiz-error-msg">We couldn't submit your details right now. Please check your connection and try again.</div>
+            <button type="button" class="retry-btn" id="quiz-retry">Try Again</button>
+          </div>
+          <div class="qbody" id="q-body">
+            <h2 id="q-title"></h2>
+            <p class="note" id="q-hint"></p>
+            <div class="qopts" id="q-opts"></div>
+          </div>
+          <p class="qstatus" id="q-status" hidden aria-live="polite">Submitting your details…</p>
+          <button type="button" class="qback" id="q-back" hidden>‹ Back</button>
+        </div>
+
+        <div class="thanks" id="thanks" role="status" aria-live="polite">
+          <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 12.5l4 4 8-9"/></svg></div>
+          <h2 id="thanks-h">Thank you!</h2>
+          <p>We have received your details. Our Fortune 20 team will reach out to you shortly to share the next steps.</p>
+        </div>
+        <p class="fine">Investments in securities markets are subject to market risks. Read all related documents carefully before investing.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ANGLE STORY -->
+  <section class="sec white" id="why">
+    <div class="wrap">
+      <p class="kicker" data-v="storyk">Our approach</p>
+      <h2 class="t" data-v="storyh">Good investing is a process, not a tip.</h2>
+      <p class="lead" data-v="storyl">Fortune 20 is Finspurt's long-term equity advisory, built on a disciplined research framework rather than opinion-driven calls.</p>
+      <div class="story" data-v="story" data-cards></div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="sec" id="compare">
+    <div class="wrap">
+      <p class="kicker">The difference</p>
+      <h2 class="t" data-v="vsh">Tips tell you what to buy. Advice tells you why.</h2>
+      <p class="lead">Fortune 20 is investment advice from a SEBI-registered adviser, not a tips group or a trading call service.</p>
+      <div class="vs">
+        <div class="col them">
+          <h3>Tips, forwards and hot stocks</h3>
+          <ul>
+            <li>No reason given for buying</li>
+            <li>No guidance on when to hold or exit</li>
+            <li>Same message for everyone, whatever their goals</li>
+            <li>Built around short-term excitement</li>
+          </ul>
+        </div>
+        <div class="col us">
+          <h3>Fortune 20 by Finspurt</h3>
+          <ul>
+            <li>Transparent rationale for every recommendation</li>
+            <li>Clear buy, hold and exit guidance</li>
+            <li>Advice only after risk profiling and suitability assessment</li>
+            <li>Built for a 3–5 year horizon, with regular portfolio reviews</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section class="sec white" id="what">
+    <div class="wrap">
+      <p class="kicker">What you get</p>
+      <h2 class="t">Everything a long-term investor needs from an adviser</h2>
+      <p class="lead">Based on your risk profile, investment horizon and financial circumstances, Finspurt curates a research-backed equity portfolio focused on sustainable, long-term growth.</p>
+      <div class="get">
+        <div><img src="https://www.finspurt.com/fortune20/What%20you%20get%20section/Researched%20Backed.svg" alt="" loading="lazy"><p>Research-backed stock selection</p></div>
+        <div><img src="https://www.finspurt.com/fortune20/What%20you%20get%20section/Transparent%20rationale.svg" alt="" loading="lazy"><p>Transparent investment rationale</p></div>
+        <div><img src="https://www.finspurt.com/fortune20/What%20you%20get%20section/Entry%20exit.svg" alt="" loading="lazy"><p>Clear buy, hold and exit guidance</p></div>
+        <div><img src="https://www.finspurt.com/fortune20/What%20you%20get%20section/Regular%20Potfolio.svg" alt="" loading="lazy"><p>Regular portfolio reviews</p></div>
+        <div><img src="https://www.finspurt.com/fortune20/What%20you%20get%20section/Curated%20Portfolio.svg" alt="" loading="lazy"><p>Portfolio curated to your risk profile</p></div>
+        <div><img src="https://www.finspurt.com/fortune20/What%20you%20get%20section/Disciplined%20risks.svg" alt="" loading="lazy"><p>Disciplined risk management</p></div>
+        <div><img src="https://www.finspurt.com/fortune20/What%20you%20get%20section/Long%20term%20wealth.svg" alt="" loading="lazy"><p>Long-term wealth creation strategy</p></div>
+        <div><img src="https://www.finspurt.com/fortune20/What%20you%20get%20section/Dedicated%20Relationship%20Manager.svg" alt="" loading="lazy"><p>Dedicated relationship manager support</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="sec" id="how">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2 class="t">From first call to your first recommendation</h2>
+      <p class="lead">You stay in control of every investment decision and every transaction.</p>
+      <div class="steps">
+        <div><h3>Request a call</h3><p>Share your details using the form. It takes under a minute.</p></div>
+        <div><h3>Risk profiling</h3><p>We understand your goals, investment horizon and risk profile before any advice is given.</p></div>
+        <div><h3>Advisory agreement</h3><p>If Fortune 20 suits you, you review and sign the investment advisory agreement.</p></div>
+        <div><h3>Invest via your broker</h3><p>Receive recommendations with entry, hold and exit guidance, and invest through your existing demat account.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section class="sec white" id="fit">
+    <div class="wrap">
+      <p class="kicker">Is it right for you?</p>
+      <h2 class="t">Built for investors who think in years, not days</h2>
+      <p class="lead">We'd rather tell you upfront if Fortune 20 isn't the right fit.</p>
+      <div class="fit">
+        <div class="col">
+          <h3>Best suited for investors who</h3>
+          <ul>
+            <li>Prefer long-term investing over speculative trading</li>
+            <li>Value research-backed decision-making</li>
+            <li>Want defined risk visibility</li>
+            <li>Seek disciplined portfolio construction</li>
+            <li>Are comfortable with medium-term market volatility</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Not ideal for investors who</h3>
+          <ul>
+            <li>Prefer intraday or high-frequency trading</li>
+            <li>Expect guaranteed returns</li>
+            <li>React emotionally to short-term market movement</li>
+            <li>Seek aggressive short-duration returns</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <p class="kicker">FAQ</p>
+      <h2 class="t">Questions investors ask us</h2>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 data-v="bandh">Ready to invest with a process?</h2>
+          <p data-v="bandp">Request a call. We'll understand your goals before any advice is given.</p>
+        </div>
+        <a href="#apply" class="btn btn-o" data-cta data-v="bandcta">Request a Call Back</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="disclosures">
+  <div class="wrap">
+    <img src="https://www.finspurt.com/brandnamelogo.png" alt="Finspurt" loading="lazy">
+    <p class="warn">Investment in securities market are subject to market risks. Read all the related documents carefully before investing.</p>
+    <p class="reg">FINSPURT ANALYTICS PRIVATE LIMITED</p>
+    <p>SEBI Registration No.: INA000022437 &nbsp;|&nbsp; BSE Enlistment No.: 2494 &nbsp;|&nbsp; CIN No.: U66190MH2025PTC446002</p>
+    <p>Registered Office: Office No. 1105, Plot-B, Lodha Supremus, Kolshet Industrial Area Road, Chitalsar Manpada, Thane, Maharashtra 400607</p>
+    <div class="links">
+      <a href="https://www.finspurt.com/disclaimer-disclosures" target="_blank" rel="noopener">Disclaimer &amp; Disclosures</a>
+      <a href="https://www.finspurt.com/investor-charter-ia" target="_blank" rel="noopener">Investor Charter – IA</a>
+      <a href="https://www.finspurt.com/grievance-redressal" target="_blank" rel="noopener">Grievance Policy</a>
+      <a href="https://www.finspurt.com/investment-advisory-agreement" target="_blank" rel="noopener">Draft Investment Advisory Agreement</a>
+      <a href="https://www.finspurt.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+      <a href="https://www.finspurt.com/terms-of-use" target="_blank" rel="noopener">Terms of Use</a>
+      <a href="https://www.finspurt.com/refund-policy" target="_blank" rel="noopener">Refund &amp; Cancellation Policy</a>
+      <a href="https://www.finspurt.com/pwd-redressal" target="_blank" rel="noopener">PwD Grievance Redressal</a>
+      <a href="https://scores.sebi.gov.in" target="_blank" rel="noopener">SEBI SCORES</a>
+      <a href="https://smartodr.in" target="_blank" rel="noopener">SMART ODR</a>
+    </div>
+    <p class="disc"><b>Regulatory disclaimer:</b> Registration granted by SEBI, enlistment as IA with Exchange and certification from National Institute of Securities Markets (NISM) in no way guarantee performance of the intermediary or provide any assurance of returns to investors. Investments in securities market are subject to market risks. Read all the related documents carefully before investing.</p>
+    <p class="disc">Finspurt is registered with SEBI as an Investment Adviser (SEBI Registration No.: INA000022437). The services offered on this page are provided under this Investment Adviser licence. Finspurt does not offer Portfolio Management Services and does not handle client funds or securities. Advice is provided only after risk profiling and suitability assessment. Illustrations and analogies on this page are for explanation only and are not recommendations.</p>
+    <p class="disc">© <span id="yr">2026</span> Finspurt Analytics Private Limited. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a href="#apply" class="btn btn-o" data-cta data-v="stickycta">Request a Call Back</a><small>SEBI Reg. No. INA000022437</small></div>
+
+<script>
+(function(){
+  /* =====================================================================
+     1. ANGLE CONTENT
+     URL: ?angle=elite | expert | grow | metaphor   (aliases below)
+     Also read from utm_content or ag if angle is missing.
+     Google Ads Demand Gen final URL suffix (per campaign / ad group):
+       angle=elite&utm_source=google&utm_medium=demandgen&utm_campaign={campaignid}&utm_content={adgroupid}&adid={creative}
+     ===================================================================== */
+  var COMMON_FAQ = [
+    ["Is this a trading service?", "No. Fortune 20 is a long-term investment advisory service focused on building wealth over 3 to 5 years, rather than short-term speculative trading."],
+    ["Do I need to open a new trading or demat account?", "No. You continue investing through your existing broker and demat account. Finspurt provides research-backed recommendations, while all investment decisions and transactions remain under your control."],
+    ["Does Finspurt handle my money?", "No. Finspurt does not offer Portfolio Management Services and does not handle client funds or securities. Your money and shares stay in your own demat account."],
+    ["Will I receive buy and sell guidance?", "Yes. We provide clear entry, hold and exit guidance with a stated rationale for every recommendation."],
+    ["How often are recommendations shared?", "Whenever our screening identifies a research-backed opportunity. The focus is on quality over quantity, with no excessive portfolio churn."],
+    ["How much capital do I need to start?", "There is no strict minimum, but we recommend starting with at least ₹2,00,000 so the portfolio can be properly diversified."],
+    ["Are returns guaranteed?", "No. Investments in securities market are subject to market risks and there is no assurance of returns. Fortune 20 is best suited to investors comfortable with medium-term market volatility."]
+  ];
+
+  var A = {
+    "default": {
+      eyebrow: "Long-term equity advisory",
+      h1: "Invest with research, <em>not tips.</em>",
+      sub: "Research-backed equity advice from a SEBI-registered investment adviser, built around your risk profile and a 3–5 year horizon.",
+      ticks: ["A stated reason to buy, hold or exit every stock we recommend", "Advice only after we understand your goals and risk profile", "Your money stays in your own demat account, with your broker"],
+      formh: "Request a call from our advisory team", cta: "Request a Call Back",
+      storyk: "Our approach", storyh: "Good investing is a process, not a tip.",
+      storyl: "Fortune 20 is Finspurt's long-term equity advisory, built on a disciplined research framework rather than opinion-driven calls.",
+      story: [["Understand you first", "We start with your goals, horizon and risk profile. Advice is given only after this assessment."],
+              ["Research every decision", "Stock selection is based on business quality, valuation and sector analysis."],
+              ["Review, don't react", "Regular portfolio reviews and a dedicated relationship manager, through market ups and downs."]],
+      vsh: "Tips tell you what to buy. Advice tells you why.",
+      faq0: null,
+      bandh: "Ready to invest with a process?", bandp: "Request a call. We'll understand your goals before any advice is given."
+    },
+
+    elite: {
+      eyebrow: "For investors who think in years, not days",
+      h1: "Invest the way <em>serious investors</em> do.",
+      sub: "Serious investors don't chase tips. They follow research, ask why, and stay patient. Fortune 20 brings that discipline to your portfolio, with advice from a SEBI-registered investment adviser.",
+      ticks: ["A stated reason to buy, hold or exit every stock", "Built for a 3–5 year horizon, not intraday or short-term trades", "A dedicated relationship manager and regular portfolio reviews"],
+      formtag: "Not for everyone. Is it for you?",
+      formh: "See if Fortune 20 is right for you", formnote: "Share a few details. We'll call to understand your goals and risk profile. If it isn't the right fit, we'll tell you.",
+      cta: "Check My Fit", hdrcta: "Check My Fit",
+      storyk: "How serious investors invest", storyh: "Three habits that separate investing from speculating.",
+      storyl: "Fortune 20 is built around the habits long-term investors rely on, so you don't have to build the research desk yourself.",
+      story: [["They ask why", "Every Fortune 20 recommendation comes with its investment rationale, so you know why a stock is in your portfolio."],
+              ["They think in years", "Fortune 20 is built for a 3–5 year horizon. No intraday calls, no noise-led decisions."],
+              ["They review, not react", "Regular portfolio reviews and a dedicated relationship manager help you stay disciplined when markets move."]],
+      vsh: "Serious investors don't take tips. They take advice.",
+      faq0: ["Who is Fortune 20 for?", "Investors with a 3–5 year horizon who prefer research-backed decisions over speculative trading and are comfortable with medium-term market volatility. It is not suited to intraday traders or anyone expecting guaranteed returns."],
+      bandh: "Invest with discipline, not noise.", bandp: "Check if Fortune 20 suits your goals and risk profile.", bandcta: "Check My Fit", stickycta: "Check My Fit"
+    },
+
+    expert: {
+      eyebrow: "Advice from a SEBI-registered investment adviser",
+      h1: "Your investments deserve <em>expert attention.</em>",
+      sub: "You see a doctor for your health and a CA for your taxes. Your portfolio deserves the same: research-backed equity advice from a SEBI-registered investment adviser, based on your risk profile.",
+      ticks: ["A dedicated relationship manager for your portfolio", "Regular portfolio reviews, not set-and-forget", "Clear buy, hold and exit guidance with a stated rationale"],
+      formtag: "Speak to a person, not a bot",
+      formh: "Speak to our advisory team", formnote: "Share a few details. Our team will call to understand your portfolio, goals and risk profile.",
+      cta: "Speak To An Advisor", hdrcta: "Speak To An Advisor",
+      storyk: "Attention, not guesswork", storyh: "Most portfolios are built one tip at a time. Yours doesn't have to be.",
+      storyl: "With Fortune 20, a SEBI-registered investment adviser looks at your goals first, then gives research-backed advice you can understand.",
+      story: [["We understand you first", "We begin with your goals, horizon and risk profile. Advice is given only after risk profiling and suitability assessment."],
+              ["We research every decision", "Stock selection is based on business quality, valuation and sector analysis, with the reasoning shared with you."],
+              ["We stay with you", "Regular reviews and a dedicated relationship manager, so your portfolio isn't left unattended."]],
+      vsh: "Would you take medical advice from a forwarded message?",
+      faq0: ["What does 'advice after risk profiling' mean?", "As a SEBI-registered investment adviser, Finspurt first assesses your financial situation, goals, horizon and risk appetite. Recommendations are shared only after this suitability assessment and a signed advisory agreement."],
+      bandh: "Give your investments the attention they deserve.", bandp: "Speak to our advisory team. No obligation.", bandcta: "Speak To An Advisor", stickycta: "Speak To An Advisor"
+    },
+
+    grow: {
+      eyebrow: "Research-backed, long-term equity advisory",
+      h1: "Grow your portfolio <em>with a plan,</em> not with tips.",
+      sub: "A portfolio is built, not collected. Fortune 20 gives you research-backed equity advice for a 3–5 year horizon, curated to your risk profile, with a clear reason behind every stock.",
+      ticks: ["Diversified, research-backed stock selection", "Clear entry, hold and exit guidance", "Your money stays in your own demat account"],
+      formtag: "Start with a conversation",
+      formh: "Plan your portfolio with us", formnote: "Share a few details. We'll call to understand your goals and risk profile before any advice is given.",
+      cta: "Get My Call Back", hdrcta: "Talk to Us",
+      storyk: "Build, don't collect", storyh: "A portfolio needs a plan. Not a pile of tips.",
+      storyl: "Many investors end up with a collection of stocks bought at different times for different reasons. Fortune 20 starts with a framework.",
+      story: [["Diversified by design", "Stocks are selected with sector and market opportunity analysis, so your portfolio isn't built around a single theme."],
+              ["Every stock has a reason", "Transparent rationale for every recommendation, with clear entry, hold and exit guidance."],
+              ["Disciplined, not churned", "No excessive portfolio churn and no noise-led decisions. Regular reviews keep the plan on track."]],
+      vsh: "A collection of tips is not a portfolio.",
+      faq0: ["Can I see which stocks are in the portfolio?", "Recommendations are shared only with clients, after risk profiling and a signed advisory agreement, as required for SEBI-registered investment advisers. Request a call and our team will walk you through how Fortune 20 works."],
+      bandh: "Build a portfolio you understand.", bandp: "Request a call. We'll start with your goals and risk profile.", bandcta: "Get My Call Back", stickycta: "Get My Call Back"
+    },
+
+    metaphor: {
+      eyebrow: "Investing, explained simply",
+      h1: "Don't put all your eggs in one basket. <em>Or all your money in one tip.</em>",
+      sub: "You check every mango before you buy it. Your stocks deserve the same care. Fortune 20 gives you research-backed equity advice, with a clear reason behind every stock, from a SEBI-registered investment adviser.",
+      ticks: ["A portfolio spread across sectors, not one bet", "A stated reason to buy, hold or exit every stock", "Your money stays in your own demat account"],
+      formtag: "Takes under a minute",
+      formh: "Talk to our team", formnote: "Share a few details. We'll call to understand your goals and risk profile before any advice is given.",
+      cta: "Request a Call Back", hdrcta: "Talk to Us",
+      storyk: "Everyday wisdom", storyh: "You already know how to build a good portfolio.",
+      storyl: "The same common sense you use every day applies to investing. The difference is the research behind it.",
+      story: [["Like a thali", "Balance matters. A good portfolio is spread across sectors, not loaded on one dish."],
+              ["Like a playing XI", "Every pick has a role and a reason to be on the team, and the team is reviewed regularly."],
+              ["Like choosing mangoes", "Look closely before you buy: business quality, valuation and risk are checked before a stock is recommended."]],
+      vsh: "Forwarded tips are like unchecked mangoes.",
+      faq0: ["What does 'not putting all your eggs in one basket' mean for me?", "It means diversification: spreading your investments across businesses and sectors so one stock doesn't decide your outcome. Fortune 20 portfolios are curated to your risk profile with this in mind. Diversification does not remove market risk."],
+      bandh: "Invest with common sense and research.", bandp: "Request a call. We'll understand your goals before any advice is given."
+    }
+  };
+
+  var ALIAS = {
+    elite:"elite", serious:"elite", join:"elite", joinelite:"elite", investors:"elite", noteveryone:"elite", a:"elite",
+    expert:"expert", attention:"expert", expertattention:"expert", secondopinion:"expert", review:"expert", healthcheck:"expert", advisor:"expert", adviser:"expert", b:"expert",
+    grow:"grow", growth:"grow", portfolio:"grow", growportfolio:"grow", basket:"grow", plan:"grow", c:"grow",
+    metaphor:"metaphor", egg:"metaphor", eggs:"metaphor", everyday:"metaphor", desi:"metaphor", mango:"metaphor", thali:"metaphor", cricket:"metaphor", d:"metaphor",
+    "default":"default"
+  };
+  // also accept angle1..angle4
+  ALIAS.angle1 = "elite"; ALIAS.angle2 = "expert"; ALIAS.angle3 = "grow"; ALIAS.angle4 = "metaphor";
+
+  var qs = new URLSearchParams(location.search);
+  function norm(x){ return (x || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function resolve(){
+    var cands = [qs.get("angle"), qs.get("ag"), qs.get("utm_content")];
+    for (var i = 0; i < cands.length; i++) {
+      var k = norm(cands[i]);
+      if (!k) continue;
+      if (ALIAS[k]) return ALIAS[k];
+      // prefix match, e.g. "angle1_02_mango" or "elite-v2"
+      for (var a in ALIAS) if (a.length > 2 && k.indexOf(a) === 0) return ALIAS[a];
+    }
+    return "default";
+  }
+  var key = resolve();
+  var v = Object.assign({}, A["default"], A[key]);
+  document.body.setAttribute("data-angle", key);
+
+  document.querySelectorAll("[data-v]").forEach(function(el){
+    var f = el.getAttribute("data-v"), val = v[f];
+    if (val == null) return;
+    if (el.hasAttribute("data-list")) { el.innerHTML = ""; val.forEach(function(t){ var li = document.createElement("li"); li.textContent = t; el.appendChild(li); }); }
+    else if (el.hasAttribute("data-cards")) {
+      el.innerHTML = "";
+      val.forEach(function(c, i){
+        var d = document.createElement("div");
+        d.innerHTML = '<span class="n">' + (i + 1) + '</span><h3></h3><p></p>';
+        d.querySelector("h3").textContent = c[0]; d.querySelector("p").textContent = c[1];
+        el.appendChild(d);
+      });
+    }
+    else if (el.hasAttribute("data-html")) el.innerHTML = val;   // only our own strings above
+    else el.textContent = val;
+  });
+  // band/sticky/header CTAs fall back to the main CTA
+  ["hdrcta","bandcta","stickycta"].forEach(function(f){ if (!v[f]) document.querySelectorAll('[data-v="'+f+'"]').forEach(function(el){ el.textContent = f === "hdrcta" ? "Talk to Us" : v.cta; }); });
+
+  var faq = (v.faq0 ? [v.faq0] : []).concat(COMMON_FAQ);
+  var fl = document.getElementById("faq-list");
+  faq.forEach(function(q, i){
+    var d = document.createElement("details"); if (i === 0) d.open = true;
+    d.innerHTML = "<summary></summary><p></p>";
+    d.querySelector("summary").textContent = q[0]; d.querySelector("p").textContent = q[1];
+    fl.appendChild(d);
+  });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ---------- 2. Attribution: keep UTM / click IDs for the whole visit ---------- */
+  var KEYS = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","gbraid","wbraid","ag","angle","campaignid","adgroupid","adid","keyword","matchtype","network","device","placement"];
+  var attr = {};
+  try { attr = JSON.parse(sessionStorage.getItem("f20_attr") || "{}"); } catch(e) {}
+  KEYS.forEach(function(k){ if (qs.get(k)) attr[k] = qs.get(k); });
+  attr.angle = key;
+  try { sessionStorage.setItem("f20_attr", JSON.stringify(attr)); } catch(e) {}
+
+  /* ---------- 3. Mobile sticky CTA: hide while the form is on screen ---------- */
+  var sticky = document.getElementById("sticky"), card = document.getElementById("apply");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(es){ es.forEach(function(e){ sticky.classList.toggle("hide", e.isIntersecting); }); }, {threshold: .15}).observe(card);
+  }
+  document.querySelectorAll("[data-cta]").forEach(function(a){
+    a.addEventListener("click", function(ev){
+      ev.preventDefault(); gtag("event", "cta_click", {angle: key});
+      card.scrollIntoView({behavior:"smooth", block:"start"});
+      setTimeout(function(){ document.getElementById("name").focus({preventScroll:true}); }, 450);
+    });
+  });
+
+  /* ---------- 4. Form: step 1 contact details, then 3 personalisation questions, then submit ---------- */
+  var form = document.getElementById("lead-form"), btn = document.getElementById("v-cta");
+  var phone = document.getElementById("phone");
+  phone.addEventListener("input", function(){ var d = this.value.replace(/\D/g, ""); if (d.length > 10 && /^(91|0)/.test(d)) d = d.replace(/^(91|0)/, ""); this.value = d.slice(0, 10); });
+  var started = false;
+  form.addEventListener("focusin", function(){ if (!started) { started = true; gtag("event", "form_start", {angle: key}); } });
+
+  function check(){
+    var ok = true;
+    var rules = {
+      name: function(x){ return x.trim().length >= 2; },
+      phone: function(x){ return /^[6-9]\d{9}$/.test(x); },
+      email: function(x){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.trim()); }
+    };
+    Object.keys(rules).forEach(function(f){
+      var el = form.elements[f], wrap = form.querySelector('[data-f="'+f+'"]');
+      var good = rules[f](el.value); wrap.classList.toggle("bad", !good); if (!good && ok) { el.focus(); } if (!good) ok = false;
+    });
+    var c = document.getElementById("consent"), cw = document.getElementById("consent-wrap");
+    cw.classList.toggle("bad", !c.checked); if (!c.checked) ok = false;
+    return ok;
+  }
+  form.addEventListener("input", function(e){ var w = e.target.closest(".fld"); if (w) w.classList.remove("bad"); });
+  document.getElementById("consent").addEventListener("change", function(){ document.getElementById("consent-wrap").classList.remove("bad"); });
+
+  // Submit lead to Google Apps Script webhook, which forwards server-to-server to Zoho CRM,
+  // verifies Zoho's response, logs to Google Sheet, and returns JSON { ok, zoho: { ok }, sheet: { ok } }.
+  // Resolves ONLY when Apps Script explicitly confirms Zoho accepted the lead (res.ok === true && res.zoho.ok === true).
+  function submitLeadToWebhook(data, keepalive){
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      return Promise.reject(new Error("You appear to be offline. Please check your internet connection and try again."));
+    }
+    var ep = window.LP_CONFIG.LEAD_ENDPOINT;
+    if (!ep || ep.indexOf("http") !== 0) {
+      return Promise.reject(new Error("Lead endpoint is not configured."));
+    }
+
+    var ctrl = (!keepalive && typeof AbortController === "function") ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 20000);
+
+    return fetch(ep, {
+      method: "POST",
+      // text/plain avoids a CORS preflight OPTIONS request (unsupported by Apps Script) while still returning readable JSON.
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify(data),
+      redirect: "follow",
+      keepalive: !!keepalive,
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(resp){
+      clearTimeout(timer);
+      if (!resp.ok) {
+        throw new Error("Server returned an error (HTTP " + resp.status + "). Please try again.");
+      }
+      return resp.json().catch(function(){
+        throw new Error("Could not verify submission response. Please try again.");
+      });
+    }).then(function(res){
+      if (!res || res.ok !== true || !res.zoho || res.zoho.ok !== true) {
+        throw new Error((res && res.error) ? res.error : "We couldn't confirm your submission with our CRM. Please try again.");
+      }
+      return res;
+    }).catch(function(err){
+      clearTimeout(timer);
+      if (err && err.name === "AbortError") {
+        throw new Error("Submission timed out. Please check your connection and try again.");
+      }
+      throw (err instanceof Error) ? err : new Error("We couldn't submit your details right now. Please try again.");
+    });
+  }
+
+  // Same questions and answer options as promo.finspurt.com, so leads from both pages look alike in the CRM.
+  var QS = [
+    { key: "experience", title: "How familiar are you with stock market investing?", hint: "This helps us pitch the research at the right depth.", options: ["Beginner", "Intermediate", "Advanced"] },
+    { key: "horizon", title: "How long are you planning to stay invested?", hint: "Fortune 20 is built for patient, long-term investing.", options: ["1-3 years", "3-5 years", "More than 5 years"] },
+    { key: "surplus", title: "What is your investible surplus?", hint: "Used only to shape your portfolio proposal.", options: ["Rs. 1 - 5 Lac", "Rs. 5 - 10 Lac", "Rs. 10 - 15 Lac", "Rs. 15 - 25 Lac", "Rs. 25 - 50 Lac", "More than Rs. 50 Lac"] }
+  ];
+  var lead = null, answers = {}, step = 0, sent = false, submitting = false, wantThanks = false, idleTimer = null, lastStatus = "complete";
+  var quiz = document.getElementById("quiz"), qback = document.getElementById("q-back");
+  var qstatus = document.getElementById("q-status"), qerr = document.getElementById("quiz-error"), qerrmsg = document.getElementById("quiz-error-msg"), qretry = document.getElementById("quiz-retry");
+  var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+
+  function setQuizBusy(busy){
+    submitting = busy;
+    qstatus.hidden = !busy;
+    document.querySelectorAll("#q-opts button").forEach(function(b){ b.disabled = busy; });
+    qback.disabled = busy;
+  }
+  function showThanks(){
+    quiz.hidden = true;
+    qstatus.hidden = true;
+    qerr.style.display = "none";
+    var fn = firstName(); if (fn) document.getElementById("thanks-h").textContent = "Thank you, " + fn + "!";
+    document.getElementById("thanks").style.display = "block";
+    sticky.classList.add("hide");
+    card.scrollIntoView({behavior: "smooth", block: "center"});
+  }
+  function firstName(){ var f = (lead.name.split(/\s+/)[0] || ""); return f ? f.charAt(0).toUpperCase() + f.slice(1) : ""; }
+  function renderQ(){
+    var q = QS[step], left = QS.length - step, fn = firstName();
+    qerr.style.display = "none";
+    document.getElementById("q-meta").textContent = "Almost done — just " + left + " quick " + (left === 1 ? "answer" : "answers") + " to personalise your proposal.";
+    document.getElementById("q-step").textContent = "Step " + (step + 1) + " of " + QS.length;
+    document.getElementById("q-fill").style.width = Math.max((step + (answers[q.key] ? 1 : 0)) / QS.length * 100, 6) + "%";
+    var body = document.getElementById("q-body"); body.style.animation = "none"; void body.offsetWidth; body.style.animation = "";
+    document.getElementById("q-title").innerHTML = fn ? "<b>" + esc(fn) + ",</b> " + esc(q.title.charAt(0).toLowerCase() + q.title.slice(1)) : esc(q.title);
+    document.getElementById("q-hint").textContent = q.hint;
+    var box = document.getElementById("q-opts"); box.innerHTML = "";
+    q.options.forEach(function(o){
+      var b = document.createElement("button"); b.type = "button"; if (answers[q.key] === o) b.className = "on";
+      b.innerHTML = "<span></span><i></i>"; b.firstChild.textContent = o;
+      b.addEventListener("click", function(){ pick(o, b); });
+      box.appendChild(b);
+    });
+    qback.hidden = step === 0;
+    resetIdle();
+  }
+  function pick(o, b){
+    if (submitting && wantThanks) return;
+    var q = QS[step]; answers[q.key] = o;
+    qerr.style.display = "none";
+    document.querySelectorAll("#q-opts button").forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on");
+    document.getElementById("q-fill").style.width = ((step + 1) / QS.length * 100) + "%";
+    gtag("event", "lead_question", { angle: key, question: q.key, answer: o });
+    if (step < QS.length - 1) setTimeout(function(){ step++; renderQ(); }, 200);
+    else if (sent) showThanks();
+    else if (submitting) { wantThanks = true; setQuizBusy(true); }
+    else setTimeout(function(){ finish("complete"); }, 200);
+  }
+  qback.addEventListener("click", function(){ if (!submitting && step > 0) { step--; renderQ(); } });
+  qretry.addEventListener("click", function(){ if (!submitting && !sent) finish(lastStatus); });
+  // If someone stops at the questions, the lead is still sent (after 90s idle, or when they leave the page).
+  function resetIdle(){ clearTimeout(idleTimer); idleTimer = setTimeout(function(){ if (!sent && !submitting) finish("partial"); }, 90000); }
+  window.addEventListener("pagehide", function(){ if (lead && !sent && !submitting) finish("partial", "unload"); });
+  document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden" && lead && !sent && !submitting) finish("partial", "hidden"); });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("form-error").style.display = "none";
+    if (form.elements.company.value) return;             // honeypot
+    if (!check()) return;
+    lead = {
+      name: form.elements.name.value.trim(),
+      phone: "+91" + form.elements.phone.value,
+      email: form.elements.email.value.trim().toLowerCase()
+    };
+    gtag("set", "user_data", { email: lead.email, phone_number: lead.phone });
+    gtag("event", "contact_details_submit", { angle: key });
+    window.dataLayer.push({ event: "contact_details_submit", angle: key });
+    document.getElementById("form-wrap").style.display = "none";
+    quiz.hidden = false; step = 0; renderQ();
+    card.scrollIntoView({behavior: "smooth", block: "start"});
+  });
+
+  function finish(status, leavingMode){
+    var leaving = !!leavingMode;
+    if (sent || submitting || !lead) return;
+    lastStatus = status;
+    clearTimeout(idleTimer);
+    if (!leaving) {
+      wantThanks = true;
+      qerr.style.display = "none";
+      setQuizBusy(true);
+    } else {
+      submitting = true;
+    }
+
+    var data = {
+      name: lead.name, phone: lead.phone, email: lead.email,
+      experience: answers.experience || "", horizon: answers.horizon || "", surplus: answers.surplus || "",
+      capital: answers.surplus || "",            // the Sheet's existing "capital" column gets the investible surplus
+      questions: status,
+      consent: "yes",
+      page: location.origin + location.pathname,
+      referrer: document.referrer || "",
+      submitted_at: new Date().toISOString()
+    };
+    KEYS.forEach(function(k){ data[k] = attr[k] || ""; });
+    data.ag = data.ag || key;
+
+    // On page unload, use sendBeacon as best-effort background delivery.
+    if (leavingMode === "unload") {
+      var ep = window.LP_CONFIG.LEAD_ENDPOINT;
+      if (ep && ep.indexOf("http") === 0 && navigator.sendBeacon) {
+        navigator.sendBeacon(ep, new Blob([JSON.stringify(data)], { type: "text/plain;charset=UTF-8" }));
+      }
+      submitting = false;
+      return;
+    }
+
+    submitLeadToWebhook(data, leaving).then(function(){
+      sent = true;
+      submitting = false;
+
+      var c = window.LP_CONFIG;
+      if (c.GOOGLE_ADS_ID.indexOf("XXXX") === -1) gtag("event", "conversion", { send_to: c.GOOGLE_ADS_ID + "/" + c.GOOGLE_ADS_LEAD_LABEL, value: 1.0, currency: "INR", transport_type: "beacon" });
+      gtag("event", "generate_lead", { angle: key, experience: data.experience, horizon: data.horizon, surplus: data.surplus, questions: status, transport_type: "beacon" });
+      window.dataLayer.push({ event: "lead_submit", angle: key, lead_experience: data.experience, lead_horizon: data.horizon, lead_surplus: data.surplus, questions: status });
+
+      if (!leaving || wantThanks) {
+        setQuizBusy(false);
+        showThanks();
+      }
+    }).catch(function(err){
+      submitting = false;
+      if (leaving && !wantThanks) return;
+      wantThanks = false;
+      setQuizBusy(false);
+      qerrmsg.textContent = (err && err.message) ? err.message : "We couldn't submit your details right now. Please try again.";
+      qerr.style.display = "block";
+    });
+  }
+})();
+</script>
+</body>
+</html>
