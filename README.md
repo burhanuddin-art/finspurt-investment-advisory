@@ -4,15 +4,15 @@ One self-contained file: `dg/index.html` (HTML, CSS and JS inline, no build step
 
 ## Hosting
 Repo: burhanuddin-art/finspurt-investment-advisory (public), served by GitHub Pages from `main` / root.
-- Live now: https://burhanuddin-art.github.io/finspurt-investment-advisory/dg/
-- Planned custom domain: https://advisory.finspurt.com/dg/. Add a DNS CNAME `advisory` → `burhanuddin-art.github.io`, then set the custom domain under Settings → Pages.
+- Live: https://advisory.finspurt.com/dg/ (the github.io address redirects here)
+- Custom domain: advisory.finspurt.com (DNS CNAME `advisory` → `burhanuddin-art.github.io`, set under Settings → Pages).
 Editing `dg/index.html` and committing to `main` redeploys in about a minute.
 
 ## Angle URLs (copy changes via the ?angle= parameter)
-- https://burhanuddin-art.github.io/finspurt-investment-advisory/dg/?angle=elite
-- https://burhanuddin-art.github.io/finspurt-investment-advisory/dg/?angle=expert
-- https://burhanuddin-art.github.io/finspurt-investment-advisory/dg/?angle=grow
-- https://burhanuddin-art.github.io/finspurt-investment-advisory/dg/?angle=metaphor
+- https://advisory.finspurt.com/dg/?angle=elite
+- https://advisory.finspurt.com/dg/?angle=expert
+- https://advisory.finspurt.com/dg/?angle=grow
+- https://advisory.finspurt.com/dg/?angle=metaphor
 - Any other or missing value shows the neutral default.
 
 Google Ads final URL suffix:
