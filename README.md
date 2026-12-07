@@ -51,3 +51,16 @@ The lead is sent after the last question. If the visitor stops at the questions,
 5. Delete the test lead afterwards.
 
 Compliance: copy is written to the SEBI IA advertising code, but the page needs BASL approval before ads point to it.
+
+## Conversion tracking (GTM-5BW7659T, Finspurt Active)
+The page loads Google Tag Manager GTM-5BW7659T and sends no gtag calls of its own, so nothing is counted twice. After the lead webhook confirms Zoho accepted the lead, it pushes the same dataLayer events as promo.finspurt.com:
+
+| dataLayer event | GTM tag it fires |
+|---|---|
+| `thank_you_page_view` | GA4 `generate_lead` (G-GPB9SSYGY9) |
+| `Lead` | Google Ads conversion AW-18157955369 / k0PeCLrswbgcEKnSsdJD, plus Google Ads user-provided data (enhanced conversions) |
+
+Both events carry `user_email`, `user_phone` (+91…), `user_first_name`, `user_last_name` and `enhanced_conversion_data`. `Lead` also carries `angle`, `lead_experience`, `lead_horizon`, `lead_surplus` and `questions`.
+Page views, remarketing and the conversion linker come from the container's All Pages tags.
+Extra interaction events with no tags attached: `form_start`, `cta_click`, `contact_details_submit`, `lead_question`.
+

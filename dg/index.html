@@ -17,27 +17,22 @@
 <script>
   window.LP_CONFIG = {
     LEAD_ENDPOINT: "https://script.google.com/macros/s/AKfycbw_ZTsyzexoSWYtzH9tVdxQZ-20cu3BQU9nihQAbU6cV_j7uM2bWHJqRM_2teludYBX7A/exec",
-    GOOGLE_ADS_ID: "AW-18157955369",
-    GOOGLE_ADS_LEAD_LABEL: "k0PeCLrswbgcEKnSsdJD",
-    GA4_ID: "G-XXXXXXXXXX",
+    GTM_ID: "GTM-5BW7659T",   // Finspurt Active container (finspurt.com). All Google Ads / GA4 tags live in GTM.
     PAGE_LABEL: "Fortune 20 Demand Gen LP"
   };
 </script>
+<!-- Google Tag Manager: GTM-5BW7659T (Finspurt Active).
+     The container fires: Google tag AW-18157955369 + GA4 G-GPB9SSYGY9 on every page,
+     the Google Ads lead conversion + enhanced conversions on dataLayer event "Lead",
+     and GA4 generate_lead on dataLayer event "thank_you_page_view".
+     This page only pushes those events; it sends no gtag conversions of its own (avoids double counting). -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  (function(){
-    var c = window.LP_CONFIG, ids = [];
-    if (c.GOOGLE_ADS_ID.indexOf("XXXX") === -1) ids.push(c.GOOGLE_ADS_ID);
-    if (c.GA4_ID.indexOf("XXXX") === -1) ids.push(c.GA4_ID);
-    if (!ids.length) return;
-    var s = document.createElement("script"); s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + ids[0];
-    document.head.appendChild(s);
-    gtag("js", new Date());
-    ids.forEach(function(id){ gtag("config", id, id.indexOf("AW-") === 0 ? {allow_enhanced_conversions: true} : {}); });
-  })();
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',window.LP_CONFIG.GTM_ID);
+  // Helper for on-page interaction events (no GTM tags listen to these today; they are for reporting/debugging).
+  function track(name, params){ var o = {event: name}; for (var k in params) o[k] = params[k]; window.dataLayer.push(o); }
 </script>
+<!-- End Google Tag Manager -->
 
 <style>
   :root{
@@ -280,6 +275,9 @@
 </style>
 </head>
 <body data-angle="default">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BW7659T" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <header class="hdr">
   <div class="wrap">
@@ -689,7 +687,7 @@
   }
   document.querySelectorAll("[data-cta]").forEach(function(a){
     a.addEventListener("click", function(ev){
-      ev.preventDefault(); gtag("event", "cta_click", {angle: key});
+      ev.preventDefault(); track("cta_click", {angle: key});
       card.scrollIntoView({behavior:"smooth", block:"start"});
       setTimeout(function(){ document.getElementById("name").focus({preventScroll:true}); }, 450);
     });
@@ -700,7 +698,7 @@
   var phone = document.getElementById("phone");
   phone.addEventListener("input", function(){ var d = this.value.replace(/\D/g, ""); if (d.length > 10 && /^(91|0)/.test(d)) d = d.replace(/^(91|0)/, ""); this.value = d.slice(0, 10); });
   var started = false;
-  form.addEventListener("focusin", function(){ if (!started) { started = true; gtag("event", "form_start", {angle: key}); } });
+  form.addEventListener("focusin", function(){ if (!started) { started = true; track("form_start", {angle: key}); } });
 
   function check(){
     var ok = true;
@@ -817,7 +815,7 @@
     qerr.style.display = "none";
     document.querySelectorAll("#q-opts button").forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on");
     document.getElementById("q-fill").style.width = ((step + 1) / QS.length * 100) + "%";
-    gtag("event", "lead_question", { angle: key, question: q.key, answer: o });
+    track("lead_question", { angle: key, question: q.key, answer: o });
     if (step < QS.length - 1) setTimeout(function(){ step++; renderQ(); }, 200);
     else if (sent) showThanks();
     else if (submitting) { wantThanks = true; setQuizBusy(true); }
@@ -840,13 +838,30 @@
       phone: "+91" + form.elements.phone.value,
       email: form.elements.email.value.trim().toLowerCase()
     };
-    gtag("set", "user_data", { email: lead.email, phone_number: lead.phone });
-    gtag("event", "contact_details_submit", { angle: key });
-    window.dataLayer.push({ event: "contact_details_submit", angle: key });
+    track("contact_details_submit", { angle: key });
     document.getElementById("form-wrap").style.display = "none";
     quiz.hidden = false; step = 0; renderQ();
     card.scrollIntoView({behavior: "smooth", block: "start"});
   });
+
+  // Same dataLayer events and keys as promo.finspurt.com, which GTM-5BW7659T is built around:
+  //   thank_you_page_view -> GA4 generate_lead
+  //   Lead                -> Google Ads conversion (AW-18157955369 / k0PeCLrswbgcEKnSsdJD) + user-provided data (user_email, user_phone)
+  // Pushed once, only after the lead webhook confirms Zoho accepted the lead.
+  var leadEventsPushed = false;
+  function pushLeadEvents(data, status){
+    if (leadEventsPushed) return; leadEventsPushed = true;
+    var parts = (data.name || "").trim().split(/\s+/);
+    var ud = {
+      email: (data.email || "").trim().toLowerCase(),
+      phone_number: data.phone || "",                                  // already +91XXXXXXXXXX
+      first_name: (parts.shift() || "").toLowerCase(),
+      last_name: parts.join(" ").toLowerCase()
+    };
+    var base = { enhanced_conversion_data: ud, user_email: ud.email, user_phone: ud.phone_number, user_first_name: ud.first_name, user_last_name: ud.last_name, angle: key };
+    window.dataLayer.push(Object.assign({ event: "thank_you_page_view" }, base));
+    window.dataLayer.push(Object.assign({ event: "Lead", lead_experience: data.experience || "", lead_horizon: data.horizon || "", lead_surplus: data.surplus || "", questions: status }, base));
+  }
 
   function finish(status, leavingMode){
     var leaving = !!leavingMode;
@@ -888,10 +903,7 @@
       sent = true;
       submitting = false;
 
-      var c = window.LP_CONFIG;
-      if (c.GOOGLE_ADS_ID.indexOf("XXXX") === -1) gtag("event", "conversion", { send_to: c.GOOGLE_ADS_ID + "/" + c.GOOGLE_ADS_LEAD_LABEL, value: 1.0, currency: "INR", transport_type: "beacon" });
-      gtag("event", "generate_lead", { angle: key, experience: data.experience, horizon: data.horizon, surplus: data.surplus, questions: status, transport_type: "beacon" });
-      window.dataLayer.push({ event: "lead_submit", angle: key, lead_experience: data.experience, lead_horizon: data.horizon, lead_surplus: data.surplus, questions: status });
+      pushLeadEvents(data, status);
 
       if (!leaving || wantThanks) {
         setQuizBusy(false);
