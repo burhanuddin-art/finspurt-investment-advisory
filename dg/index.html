@@ -317,7 +317,7 @@
                 <div class="err">Enter a valid email address.</div>
               </div>
             </div>
-            <div class="hp" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+            <div class="hp" aria-hidden="true"><label for="lp_hp_x9">Leave this field empty</label><input type="text" id="lp_hp_x9" name="lp_hp_x9" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore data-form-type="other"></div>
             <label class="consent" id="consent-wrap">
               <input type="checkbox" id="consent" name="consent" value="yes" checked>
               <span>I confirm the details above are correct and agree to be contacted by Finspurt regarding the Fortune 20 portfolio by call, SMS, WhatsApp or email, even if my number is on DND. <a href="https://www.finspurt.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="https://www.finspurt.com/terms-of-use" target="_blank" rel="noopener">Terms</a></span>
@@ -831,7 +831,8 @@
   form.addEventListener("submit", function(e){
     e.preventDefault();
     document.getElementById("form-error").style.display = "none";
-    if (form.elements.company.value) return;             // honeypot
+    // Honeypot: a field no person can see. Named so browser autofill (which fills "company", "organization" etc.) leaves it alone.
+    if (form.elements.lp_hp_x9 && form.elements.lp_hp_x9.value) { console.warn("[lp] honeypot filled, submission ignored"); return; }
     if (!check()) return;
     lead = {
       name: form.elements.name.value.trim(),
