@@ -347,6 +347,10 @@
           <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 12.5l4 4 8-9"/></svg></div>
           <h2 id="thanks-h">Thank you!</h2>
           <p>We have received your details. Our Fortune 20 team will reach out to you shortly to share the next steps.</p>
+          <div class="form-error" id="thanks-error" role="alert" style="margin-top:14px">
+            <div id="thanks-error-msg">We couldn't send your details. Please check your connection and try again.</div>
+            <button type="button" class="retry-btn" id="thanks-retry">Try Again</button>
+          </div>
         </div>
         <p class="fine">Investments in securities markets are subject to market risks. Read all related documents carefully before investing.</p>
       </div>
@@ -817,8 +821,12 @@
     document.getElementById("q-fill").style.width = ((step + 1) / QS.length * 100) + "%";
     track("lead_question", { angle: key, question: q.key, answer: o });
     if (step < QS.length - 1) setTimeout(function(){ step++; renderQ(); }, 200);
-    else if (sent) showThanks();
-    else if (submitting) { wantThanks = true; setQuizBusy(true); }
+    else if (sent) { showThanks(); pushLeadEvents({ name: lead.name, phone: lead.phone, email: lead.email, experience: answers.experience, horizon: answers.horizon, surplus: answers.surplus }, "complete"); }
+    else if (submitting) {
+      // A partial submission (sent while the visitor was away) is still in flight: thank them now, record the conversion.
+      wantThanks = true; showThanks();
+      pushLeadEvents({ name: lead.name, phone: lead.phone, email: lead.email, experience: answers.experience, horizon: answers.horizon, surplus: answers.surplus }, "complete");
+    }
     else setTimeout(function(){ finish("complete"); }, 200);
   }
   qback.addEventListener("click", function(){ if (!submitting && step > 0) { step--; renderQ(); } });
@@ -840,6 +848,7 @@
       email: form.elements.email.value.trim().toLowerCase()
     };
     track("contact_details_submit", { angle: key });
+    warmWebhook();
     document.getElementById("form-wrap").style.display = "none";
     quiz.hidden = false; step = 0; renderQ();
     card.scrollIntoView({behavior: "smooth", block: "start"});
@@ -848,7 +857,7 @@
   // Same dataLayer events and keys as promo.finspurt.com, which GTM-5BW7659T is built around:
   //   thank_you_page_view -> GA4 generate_lead
   //   Lead                -> Google Ads conversion (AW-18157955369 / k0PeCLrswbgcEKnSsdJD) + user-provided data (user_email, user_phone)
-  // Pushed once, only after the lead webhook confirms Zoho accepted the lead.
+  // Pushed once, the moment the visitor finishes the last question (the lead itself is sent in the background).
   var leadEventsPushed = false;
   function pushLeadEvents(data, status){
     if (leadEventsPushed) return; leadEventsPushed = true;
@@ -863,6 +872,35 @@
     window.dataLayer.push(Object.assign({ event: "thank_you_page_view" }, base));
     window.dataLayer.push(Object.assign({ event: "Lead", lead_experience: data.experience || "", lead_horizon: data.horizon || "", lead_surplus: data.surplus || "", questions: status }, base));
   }
+
+  function warmWebhook(){
+    try { var ep = window.LP_CONFIG.LEAD_ENDPOINT; if (ep && ep.indexOf("http") === 0) fetch(ep + "?warm=1", {method: "GET", cache: "no-store"}).catch(function(){}); } catch (e) {}
+  }
+  var thanksErr = document.getElementById("thanks-error"), thanksErrMsg = document.getElementById("thanks-error-msg");
+  var RETRY_DELAYS = [2000, 5000];
+  var pendingData = null;
+  function sendWithRetry(data, leaving, attempt){
+    pendingData = data;
+    submitting = true;
+    // keepalive lets the request finish even if the visitor closes the tab right after the thank-you appears.
+    submitLeadToWebhook(data, true).then(function(){
+      sent = true; submitting = false;
+      thanksErr.style.display = "none";
+      if (leaving) pushLeadEvents(data, data.questions);   // partial lead confirmed while the visitor was away
+    }).catch(function(err){
+      if (attempt < RETRY_DELAYS.length) { setTimeout(function(){ sendWithRetry(data, leaving, attempt + 1); }, RETRY_DELAYS[attempt]); return; }
+      submitting = false;
+      console.warn("[lp] lead not confirmed after retries:", err && err.message);
+      if (leaving && !wantThanks) return;
+      thanksErrMsg.textContent = (err && err.message) ? err.message : "We couldn't send your details. Please try again.";
+      thanksErr.style.display = "block";
+    });
+  }
+  document.getElementById("thanks-retry").addEventListener("click", function(){
+    if (submitting || sent || !pendingData) return;
+    thanksErr.style.display = "none";
+    sendWithRetry(pendingData, false, RETRY_DELAYS.length);   // one manual attempt
+  });
 
   function finish(status, leavingMode){
     var leaving = !!leavingMode;
@@ -900,24 +938,13 @@
       return;
     }
 
-    submitLeadToWebhook(data, leaving).then(function(){
-      sent = true;
-      submitting = false;
-
-      pushLeadEvents(data, status);
-
-      if (!leaving || wantThanks) {
-        setQuizBusy(false);
-        showThanks();
-      }
-    }).catch(function(err){
-      submitting = false;
-      if (leaving && !wantThanks) return;
-      wantThanks = false;
+    if (!leaving) {
+      // Show the thank-you straight away and fire the conversion events; the lead keeps sending in the background.
       setQuizBusy(false);
-      qerrmsg.textContent = (err && err.message) ? err.message : "We couldn't submit your details right now. Please try again.";
-      qerr.style.display = "block";
-    });
+      showThanks();
+      pushLeadEvents(data, status);
+    }
+    sendWithRetry(data, leaving, 0);
   }
 })();
 </script>

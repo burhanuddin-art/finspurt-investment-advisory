@@ -53,7 +53,7 @@ The lead is sent after the last question. If the visitor stops at the questions,
 Compliance: copy is written to the SEBI IA advertising code, but the page needs BASL approval before ads point to it.
 
 ## Conversion tracking (GTM-5BW7659T, Finspurt Active)
-The page loads Google Tag Manager GTM-5BW7659T and sends no gtag calls of its own, so nothing is counted twice. After the lead webhook confirms Zoho accepted the lead, it pushes the same dataLayer events as promo.finspurt.com:
+The page loads Google Tag Manager GTM-5BW7659T and sends no gtag calls of its own, so nothing is counted twice. The lead is sent to the Apps Script in the background (keepalive, up to 3 attempts), with a Try Again notice only if every attempt fails. After the lead webhook confirms Zoho accepted the lead, it pushes the same dataLayer events as promo.finspurt.com:
 
 | dataLayer event | GTM tag it fires |
 |---|---|
