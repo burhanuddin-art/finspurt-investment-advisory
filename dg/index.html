@@ -678,7 +678,7 @@
   document.getElementById("yr").textContent = new Date().getFullYear();
 
   /* ---------- 2. Attribution: keep UTM / click IDs for the whole visit ---------- */
-  var KEYS = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","gbraid","wbraid","ag","angle","campaignid","adgroupid","adid","keyword","matchtype","network","device","placement"];
+  var KEYS = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","utm_id","gclid","gbraid","wbraid","ag","angle","campaign_id","adgroup_id","ad_id","campaignid","adgroupid","adid","keyword","matchtype","network","device","placement"];
   var attr = {};
   try { attr = JSON.parse(sessionStorage.getItem("f20_attr") || "{}"); } catch(e) {}
   KEYS.forEach(function(k){ if (qs.get(k)) attr[k] = qs.get(k); });
