@@ -928,6 +928,13 @@
     };
     KEYS.forEach(function(k){ data[k] = attr[k] || ""; });
     data.ag = data.ag || key;
+    // Zoho only reads campaign_id / adgroup_id / ad_id. Some campaigns send the same IDs under other names
+    // (e.g. the 07.12 Demand Gen suffix: utm_campaign={campaignid}&utm_content={adgroupid}&adid={creative}),
+    // so fill the three Zoho fields from whichever numeric value is present.
+    var num = function(x){ return /^\d{6,}$/.test(String(x || "").trim()) ? String(x).trim() : ""; };
+    data.campaign_id = num(data.campaign_id) || num(data.campaignid) || num(data.utm_campaign) || num(data.utm_id) || data.campaign_id || "";
+    data.adgroup_id  = num(data.adgroup_id)  || num(data.adgroupid)  || num(data.utm_content) || data.adgroup_id || "";
+    data.ad_id       = num(data.ad_id)       || num(data.adid)       || data.ad_id || "";
 
     // On page unload, use sendBeacon as best-effort background delivery.
     if (leavingMode === "unload") {
